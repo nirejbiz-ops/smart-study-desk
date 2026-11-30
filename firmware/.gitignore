@@ -1,0 +1,5 @@
+include/secrets.h
+.pio/
+.arduino-build/
+.arduino-output/
+oled-test/build/

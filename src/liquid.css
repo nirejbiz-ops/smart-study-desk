@@ -1,0 +1,98 @@
+/* Liquid Glass optical layers: the bundled engine refracts these pixels; content stays crisp. */
+.player,.settings-panel{isolation:isolate}
+.liquid-layer{display:block;position:absolute;pointer-events:none;z-index:0;overflow:visible}
+.liquid-layer-panel{inset:0;border-radius:inherit;background-color:#1a3038;background-image:radial-gradient(ellipse 520px 410px at 22% 39%,#4b777d 0%,transparent 72%),radial-gradient(ellipse 560px 480px at 78% 72%,#334350 0%,transparent 72%),linear-gradient(135deg,#213c44,#1c2d37 58%,#302c37);background-attachment:fixed;box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+.player>.liquid-layer-panel{opacity:.44}
+.player-inner{position:relative;z-index:1}
+.settings-panel{overflow:hidden;background:rgba(26,42,49,.95)}
+.settings-panel>.liquid-layer-panel{opacity:.42}
+.settings-panel>:not(.liquid-layer){position:relative;z-index:1}
+.mode-pill{overflow:visible;background:rgba(167,210,210,.16);box-shadow:0 8px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.28)}
+.liquid-layer-pill{inset:0;border-radius:100px;background:linear-gradient(130deg,#5e8790,#789b9d 53%,#3c5665);opacity:.44}
+.mode-switch button{transition:color .28s,transform .28s}
+.mode-switch button:hover{transform:translateY(-1px)}
+.mode-switch button:active{transform:translateY(1px)}
+.primary-play,.round-control,.small-controls button{position:relative;isolation:isolate;overflow:visible}
+.primary-play{background:transparent;border-color:rgba(255,255,255,.22);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.primary-play:hover{box-shadow:0 12px 28px rgba(0,0,0,.22);filter:none}
+.primary-play:active{transform:none}
+.primary-play>.liquid-layer-button{background-image:linear-gradient(145deg,#edf7f3,#c3dcd8 67%,#a7c9c8);background-color:#d6e9e4}
+.liquid-layer-button{inset:-12px;border-radius:100px;background-color:#49636b;background-image:linear-gradient(145deg,#536c76,#30444e);transition:filter .25s}
+.primary-play>svg,.primary-play>span:not(.liquid-layer),.round-control>svg,.small-controls button>svg,.small-controls button>span:not(.liquid-layer){position:relative;z-index:1}
+.primary-play:hover>.liquid-layer-button,.round-control:hover>.liquid-layer-button,.small-controls button:hover>.liquid-layer-button{filter:brightness(1.08)}
+.round-control,.small-controls button{background:transparent}
+.round-control:active,.small-controls button:active{transform:none}
+.round-control .liquid-layer-button,.small-controls button .liquid-layer-button{opacity:.65}
+.sound-on{height:55px;display:flex;align-items:center;justify-content:center;gap:10px;color:#e5f5ee;font-size:14px;font-weight:600}
+.sound-on-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#beddd1;box-shadow:0 0 0 0 rgba(190,221,209,.4);animation:sound-pulse 2.8s ease-out infinite}
+.sound-on-pulse.is-blocked{background:#c5c6bd;animation:none;box-shadow:none}
+.sound-on-hint{font-weight:400;font-size:12px;color:#b5c6c7;padding-left:8px}
+.audio-resume-control,.study-audio-resume{position:relative;isolation:isolate;border:1px solid rgba(230,252,244,.32);background:transparent;color:#e8f7ef;border-radius:100px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.audio-resume-control{height:55px;padding:0 24px}
+.study-audio-resume{min-height:34px;padding:5px 17px;margin:7px auto -5px}
+.audio-resume-control>.liquid-layer-button,.study-audio-resume>.liquid-layer-button{background-color:#3b5b60;background-image:linear-gradient(145deg,#567b80,#27444c);opacity:.8}
+.audio-resume-control>svg,.audio-resume-control>span:not(.liquid-layer),.study-audio-resume>span:not(.liquid-layer){position:relative;z-index:1}
+.audio-resume-control:hover,.study-audio-resume:hover{color:#fff;transform:translateY(-1px)}
+@keyframes sound-pulse{0%{box-shadow:0 0 0 0 rgba(190,221,209,.32)}65%,100%{box-shadow:0 0 0 12px rgba(190,221,209,0)}}
+.volume-row input::-webkit-slider-thumb{width:20px;height:20px;border:2px solid rgba(255,255,255,.8);background:linear-gradient(135deg,#f4faf7,#b8d7d2);box-shadow:inset -2px -2px 4px rgba(51,92,101,.26),0 2px 9px rgba(0,0,0,.3);transition:transform .18s,box-shadow .18s}
+.volume-row input:active::-webkit-slider-thumb{transform:scale(1.22,1.08);box-shadow:inset -2px -2px 5px rgba(51,92,101,.35),0 4px 12px rgba(0,0,0,.35)}
+.volume-row input::-moz-range-thumb{width:17px;height:17px;border:2px solid rgba(255,255,255,.8);background:linear-gradient(135deg,#f4faf7,#b8d7d2);box-shadow:inset -2px -2px 4px rgba(51,92,101,.26),0 2px 9px rgba(0,0,0,.3)}
+.toggle-track{box-shadow:inset 0 1px 3px rgba(0,0,0,.22)}
+.toggle-track:after{box-shadow:inset -3px -2px 4px rgba(45,81,84,.2),0 2px 6px rgba(0,0,0,.25)}
+.toggle-row input:active+.toggle-track:after{transform:scale(1.2,.9)}
+.toggle-row input:checked:active+.toggle-track:after{transform:translateX(18px) scale(1.2,.9)}
+@media(max-width:600px){.sound-on-hint{display:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.player,.settings-panel{background:#22343b}.liquid-layer-panel{opacity:.12!important}.mode-pill{background:#4b646b}.liquid-layer-pill{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.sound-on-pulse{animation:none}}
+
+/* Small optical surfaces stay separate so WebKit never filters the whole viewport. */
+.nav-glass{position:relative;isolation:isolate;background:transparent}
+.brand.nav-glass{padding:7px 12px 7px 8px;border-radius:28px;margin-left:-8px}
+.nav-glass>.liquid-layer-nav{inset:0;border-radius:inherit;background-color:#344d58;background-image:linear-gradient(110deg,#446773,#29424d 70%,#56727a);opacity:.45}
+.nav-glass>svg,.brand.nav-glass>.brand-symbol,.brand.nav-glass>span:not(.liquid-layer){position:relative;z-index:1}
+.icon-button.nav-glass:hover{background:rgba(255,255,255,.08)}
+.nav-glass:hover>.liquid-layer-nav{opacity:.64;filter:brightness(1.12)}
+.nav-glass>.liquid-layer-nav{transition:opacity .25s,filter .25s}
+.study-heading{min-height:71px}
+.study-heading>div:first-child{min-width:170px}
+.timer-display>.liquid-layer-dial{inset:12px;border-radius:50%;background-color:#26454d;background-image:radial-gradient(circle at 32% 22%,#4a777b 0%,#284851 45%,#1e353f 76%);opacity:.29;box-shadow:inset 0 1px 0 rgba(233,255,249,.24),0 14px 35px rgba(0,0,0,.13)}
+.timer-display>svg{z-index:1}.timer-display>div{position:relative;z-index:2}
+.phase-break .timer-display>.liquid-layer-dial{filter:saturate(.55) brightness(.92);opacity:.22;transition:filter .65s,opacity .65s}
+.timer-progress{transition:stroke-dashoffset .3s linear,stroke .6s}.phase-break .timer-progress{stroke:#acc5c6}
+.stopwatch{position:relative;border-radius:22px;margin:8px -12px 0;padding:8px 12px 0}
+.stopwatch>.liquid-layer-stopwatch{inset:0;border-radius:22px;background-color:#314b53;background-image:linear-gradient(135deg,#456a71,#233a45);opacity:.24}
+.stopwatch-time,.stopwatch .small-controls{position:relative;z-index:1}
+.secondary-row{transition:color .25s,transform .28s}.secondary-row:hover{color:#f2fffa;transform:translateY(-1px)}
+.settings-button.nav-glass{overflow:visible}
+.settings-scroll{scrollbar-color:#668089 transparent;scrollbar-width:thin}
+.settings-scroll::-webkit-scrollbar{width:7px}.settings-scroll::-webkit-scrollbar-thumb{background:#668089;border-radius:8px}.settings-scroll::-webkit-scrollbar-track{background:transparent}
+.presets button,.done-button{position:relative;isolation:isolate;overflow:visible}
+.presets button{background:transparent;border-color:rgba(235,255,250,.2)}
+.presets button>.liquid-layer-button{background-color:#44636b;background-image:linear-gradient(145deg,#55737b,#2b4650);opacity:.55}
+.presets button>span:not(.liquid-layer),.done-button>span:not(.liquid-layer){position:relative;z-index:1}
+.presets button:hover{transform:translateY(-1px)}
+.done-button{background:transparent;border:1px solid rgba(255,255,255,.28)}
+.done-button>.liquid-layer-button{background-color:#d4e8e2;background-image:linear-gradient(145deg,#ecf6f1,#c5dfd9)}
+.done-button:hover{filter:none}
+.field-control{position:relative;isolation:isolate;min-height:36px;border-radius:11px;padding:0 8px;border:1px solid rgba(233,255,251,.1)}
+.field-control>.liquid-layer-field{inset:0;border-radius:11px;background-color:#253f47;background-image:linear-gradient(135deg,#42606a,#263f47);opacity:.56}
+.field-control>input,.field-control>small{position:relative;z-index:1}
+.field-control input{background:transparent;border:0;outline:none;width:50px}
+.field-control:focus-within{outline:2px solid #b8d3d8;outline-offset:2px}
+.field-control input:focus-visible{outline:none}
+.toggle-track{isolation:isolate;overflow:visible}
+.toggle-track>.liquid-layer-switch{inset:0;border-radius:30px;background-color:#42646a;background-image:linear-gradient(145deg,#668b8e,#38525e);opacity:.38}
+.toggle-track:after{z-index:2}
+.toggle-row input:checked+.toggle-track>.liquid-layer-switch{opacity:.6;filter:brightness(1.16)}
+.volume-slider{position:relative;display:flex;align-items:center;flex:1;height:32px;min-width:0}
+.volume-slider input{position:relative;z-index:2;width:100%;cursor:pointer}
+.volume-slider input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:0;background:transparent;box-shadow:none}
+.volume-slider input::-moz-range-thumb{width:20px;height:20px;border:0;background:transparent;box-shadow:none}
+.volume-lens{position:absolute;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;z-index:3;border-radius:50%;background:#e6f3ee;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:width .18s,height .18s,background .18s}
+.volume-lens>.liquid-layer-slider{inset:0;border-radius:50%;background-color:#ddeee9;background-image:linear-gradient(135deg,#f7fffb,#9cbec1);opacity:0;transition:opacity .18s}
+.volume-slider:active .volume-lens{width:27px;height:22px;background:#d5ebe5}
+.volume-slider:active .volume-lens>.liquid-layer-slider{opacity:.95}
+.volume-slider input:focus-visible{outline:2px solid #b8d3d8;outline-offset:4px}
+@media(max-width:600px){.brand.nav-glass{margin-left:-4px}.timer-display>.liquid-layer-dial{inset:10px}.stopwatch{margin-left:-5px;margin-right:-5px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.timer-display>.liquid-layer-dial,.stopwatch>.liquid-layer-stopwatch{opacity:.1}.field-control{background:#263d45}.toggle-track>.liquid-layer-switch{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.volume-lens,.toggle-track:after,.nav-glass>.liquid-layer-nav{transition:none}}

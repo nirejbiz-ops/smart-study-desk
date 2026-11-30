@@ -1,0 +1,7 @@
+const url=process.env.DESK_API_URL||'http://127.0.0.1:8787/api/device/sync'
+const token=process.env.DEVICE_TOKEN||'dev-device-token'
+let version=0,state=null,offset=0,online=true
+process.stdin.setEncoding('utf8');process.stdin.on('data',data=>{const command=data.trim();if(command==='offline'){online=false;console.log('Network disconnected')}if(command==='online'){online=true;console.log('Network reconnected')}if(command==='quit')process.exit(0)})
+async function sync(){if(!online)return;try{const response=await fetch(url,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${token}`},body:JSON.stringify({deviceId:'desk-1',appliedVersion:version})});if(!response.ok)throw Error(`HTTP ${response.status}`);const body=await response.json();const next=body.state;offset=next.serverTime-Date.now();if(next.version>=version){version=next.version;state=next}}catch(error){console.log(`Sync unavailable: ${error.message}`)}}
+function display(){if(!state)return console.log('DISPLAY | waiting for API');const remaining=state.status==='running'?Math.max(0,state.endAt-(Date.now()+offset)):state.remainingMs;const sec=Math.ceil(remaining/1000);console.log(`DISPLAY | ${online?'online':'offline'} | ${state.phase.toUpperCase()} ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')} | ${state.status} | v${version}`)}
+console.log('Device simulator: type offline, online, or quit.');setInterval(sync,2000);setInterval(display,1000);sync()

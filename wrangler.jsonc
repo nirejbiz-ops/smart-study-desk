@@ -1,0 +1,8 @@
+{
+  "name": "smart-study-desk",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-10-01",
+  "routes": [{ "pattern": "desk.jerindev.in", "custom_domain": true }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "smart-study-desk", "database_id": "3600ca30-d0a1-4a3e-8921-704b00e71251", "migrations_dir": "worker/migrations" }]
+}
